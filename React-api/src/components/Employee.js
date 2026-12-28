@@ -1,17 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 
-function Employee() {
-  const [emp, setEmp] = useState([]);
-  async function fetchEmployee() {
-    let response = await axios.get("http://localhost:4000/employees");
-    //let empdata = await response.data;
-
-    setEmp(response.data);
-  }
-  useEffect(() => {
-    fetchEmployee();
-  }, []);
+function Employee(props) {
   return (
     <div>
       <table border="1">
@@ -20,14 +10,19 @@ function Employee() {
             <th>EmpId</th>
             <th>Name</th>
             <th>Email</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
-          {emp.map((e, i) => (
+          {props.data.map((e, i) => (
             <tr key={i}>
               <td>{e.id}</td>
               <td>{e.name}</td>
               <td>{e.email}</td>
+              <td>
+                <button style={{ backgroundColor: "red" }}>Remove</button>
+                <button style={{ backgroundColor: "Green" }}>Edit</button>
+              </td>
             </tr>
           ))}
         </tbody>
